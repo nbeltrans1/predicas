@@ -315,6 +315,43 @@ figure.ph img{border-radius:22px;box-shadow:var(--shadow)}
 [data-theme="dark"] #sheet{background:rgba(24,27,33,.85)}
 [data-theme="dark"] .topbar{background:rgba(14,17,22,.6)}
 .search svg{z-index:2;color:var(--ink2)}
+
+/* ---- Más opciones de escritura ---- */
+.tc-teal{color:#0a9e91}.tc-blue{color:#1f7ae0}.tc-rose{color:#e03e6b}.tc-purple{color:#8b5cf6}.tc-orange{color:#e8780c}.tc-gray{color:var(--muted)}
+[data-theme="dark"] .tc-teal{color:#3fd6c6}[data-theme="dark"] .tc-blue{color:#6aa8ff}[data-theme="dark"] .tc-rose{color:#ff7aa0}[data-theme="dark"] .tc-purple{color:#b69bff}[data-theme="dark"] .tc-orange{color:#ffa04d}
+#editor p.sm{font-size:14.5px;line-height:1.55;color:var(--muted);padding-left:12px;border-left:2px solid var(--line)}
+#editor p.big{font-size:22px;line-height:1.45;font-weight:600;letter-spacing:-.01em}
+#editor s,#editor strike{color:var(--muted)}
+#editor ul,#editor ol{list-style:none;padding-left:0}
+#editor ul>li{position:relative;padding-left:26px}
+#editor ul>li::before{content:'';position:absolute;left:7px;top:.68em;width:8px;height:8px;border-radius:50%;background:var(--accent-grad)}
+#editor li ul>li::before{background:none;border:1.5px solid var(--accent);width:7px;height:7px}
+#editor ol{counter-reset:n}
+#editor ol>li{counter-increment:n;position:relative;padding-left:40px;margin:.45em 0}
+#editor ol>li::before{content:counter(n);position:absolute;left:0;top:.18em;width:27px;height:27px;border-radius:50%;background:var(--accent-grad);color:#fff;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 10px rgba(20,170,200,.3)}
+#editor li ol>li::before{background:var(--accent-soft);color:var(--accent-ink);box-shadow:none;width:23px;height:23px;font-size:12px}
+#editor ul.check>li{padding-left:34px;cursor:default}
+#editor ul.check>li::before{left:0;top:.28em;width:20px;height:20px;border-radius:7px;background:rgba(255,255,255,.7);border:2px solid var(--accent);cursor:pointer}
+#editor ul.check>li.done::before{background:var(--accent-grad);border-color:transparent;content:'✓';color:#fff;font-size:13px;font-weight:900;display:flex;align-items:center;justify-content:center}
+#editor ul.check>li.done{color:var(--muted);text-decoration:line-through;text-decoration-color:rgba(120,130,150,.5)}
+.call[data-k="ctx"]::before{content:'📌  Contexto';color:#1f7ae0}
+.call[data-k="preg"]::before{content:'❓  Pregunta para reflexionar';color:#8b5cf6}
+.call[data-k="prom"]::before{content:'⭐  Promesa de Dios';color:var(--gold)}
+.call[data-k="testi"]::before{content:'🗣️  Testimonio';color:#e8780c}
+.call{border-left:4px solid var(--accent)!important}
+.call[data-k="idea"],.call[data-k="prom"]{border-left-color:var(--gold)!important}
+.call[data-k="ora"]{border-left-color:var(--rose)!important}
+.call[data-k="ctx"]{border-left-color:#1f7ae0!important}
+.call[data-k="preg"]{border-left-color:#8b5cf6!important}
+.call[data-k="testi"]{border-left-color:#e8780c!important}
+.call[data-k="frase"]{border-left:1.5px dashed rgba(15,23,42,.15)!important}
+.fmt-sec{font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:18px 2px 8px}
+.fmt-row{display:flex;flex-wrap:wrap;gap:8px}
+.fbtn{min-width:52px;height:48px;padding:0 14px;border-radius:15px;background:rgba(255,255,255,.65);border:1px solid var(--glass-b);display:inline-flex;align-items:center;justify-content:center;gap:6px;font-weight:600;font-size:15px;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.fbtn svg{width:20px;height:20px}
+.fbtn:active{transform:scale(.96)}
+.tsw{width:42px;height:42px;border-radius:50%;border:3px solid #fff;box-shadow:var(--shadow);font-weight:800;font-size:16px;color:#fff;display:grid;place-items:center}
+[data-theme="dark"] .fbtn{background:rgba(40,44,54,.7)}
 @media print{body::before{display:none}}
 </style>
 </head>
@@ -404,6 +441,8 @@ figure.ph img{border-radius:22px;box-shadow:var(--shadow)}
     <button class="i" data-cmd="italic">I</button>
     <button class="u" data-cmd="underline">U</button>
     <button data-cmd="hl" aria-label="Resaltar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l-5 5v3h3l5-5"/><path d="M14.5 5.5l4 4L12 16l-4-4z"/><path d="M3 22h18" stroke="#0f9d94" stroke-width="3"/></svg></button>
+    <button data-cmd="color" aria-label="Color de letra"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16L12 3l6 13M8.3 11h7.4"/><path d="M3 21h18" stroke="url(#gradT)" stroke-width="3.2"/><defs><linearGradient id="gradT" x1="0" x2="1"><stop offset="0" stop-color="#e03e6b"/><stop offset=".5" stop-color="#8b5cf6"/><stop offset="1" stop-color="#14c8b6"/></linearGradient></defs></svg></button>
+    <button data-cmd="check" aria-label="Lista de tareas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="6" height="6" rx="1.6"/><path d="M4.5 7l1.2 1.2L7.8 6"/><rect x="3" y="14" width="6" height="6" rx="1.6"/><path d="M13 7h8M13 17h8"/></svg></button>
     <span class="sep"></span>
     <button data-cmd="photo" aria-label="Foto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="15" rx="3"/><circle cx="9" cy="10.5" r="1.8"/><path d="M21 16l-5-5-8 9"/></svg></button>
     <button data-cmd="callout" aria-label="Bloques"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 00-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0012 3z"/></svg></button>
@@ -795,12 +834,14 @@ function openSettings() {
     <div class="setrow"><span>Versión de la Biblia</span><select id="sVer">${VERSIONS.map(([k, n]) => `<option value="${k}" ${k === prefVer() ? 'selected' : ''}>${k} · ${n}</option>`).join('')}</select></div>
     <div class="setrow"><span>Apariencia</span><select id="sTheme"><option value="auto" ${theme === 'auto' ? 'selected' : ''}>Automática</option><option value="light" ${theme === 'light' ? 'selected' : ''}>Clara</option><option value="dark" ${theme === 'dark' ? 'selected' : ''}>Oscura</option></select></div>
     <div class="opt-list" style="margin-top:14px">
+      <button class="opt" id="sImport"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5M4 14v5a2 2 0 002 2h12a2 2 0 002-2v-5"/></svg><span>Importar desde Notas del iPhone<span class="ex">Pega tu nota; cada ____ separa una prédica</span></span></button>
       <button class="opt" id="sBackup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg><span>Descargar copia de seguridad<span class="ex">Todas tus prédicas en un archivo (sin fotos)</span></span></button>
       ${store?.kind === 'local' ? `<button class="opt" id="sCloud"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 18a5 5 0 01-.6-10A6 6 0 0118 9a4.5 4.5 0 01-.5 9z"/></svg><span>Conectar a la nube<span class="ex">Pegar la configuración de Firebase</span></span></button>` : ''}
       <button class="opt danger" id="sOut"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 4h3a2 2 0 012 2v12a2 2 0 01-2 2h-3M10 8l-4 4 4 4M6 12h10"/></svg><span>${store?.kind === 'local' ? 'Salir del modo prueba' : 'Cerrar sesión'}</span></button>
     </div>`);
   $('#sVer').onchange = e => { LS.set('pred_ver', e.target.value); toast('Versión: ' + e.target.value); };
   $('#sTheme').onchange = e => { LS.set('pred_theme', e.target.value); applyTheme(); };
+  $('#sImport').onclick = () => openImport();
   $('#sBackup').onclick = () => {
     const blob = new Blob([JSON.stringify(NOTES, null, 2)], { type: 'application/json' });
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `predicas-${today()}.json`; a.click();
@@ -874,7 +915,7 @@ function collect() {
     html: clone.innerHTML, text: editor.innerText.replace(/\n{3,}/g, '\n\n').trim().slice(0, 20000), refs, coverId: fig ? fig.dataset.img : '', updatedAt: Date.now()
   };
 }
-function queueSave() { if (!cur) return; setStatus('Escribiendo…'); clearTimeout(saveT); saveT = setTimeout(saveNow, 900); }
+function queueSave() { if (!cur) return; if (mode === 'edit') fixNesting(); setStatus('Escribiendo…'); clearTimeout(saveT); saveT = setTimeout(saveNow, 900); }
 function saveNow() {
   clearTimeout(saveT);
   if (!cur || !store) return;
@@ -1011,6 +1052,8 @@ editor.addEventListener('paste', async e => {
   checkEmpty(); queueSave();
 });
 editor.addEventListener('click', e => {
+  const li = e.target.closest('ul.check > li');
+  if (li && e.target === li && (e.clientX - li.getBoundingClientRect().left) < 30) { li.classList.toggle('done'); saveNow(); return; }
   const chip = e.target.closest('.vref');
   if (chip) { e.preventDefault(); openVerseSheet(chip.dataset.ref, { chip }); return; }
   const card = e.target.closest('.vcard');
@@ -1086,14 +1129,122 @@ function runCmd(c) {
     case 'verse': openInsertVerse(); break;
     case 'hl': openHighlight(); break;
     case 'blocks': openBlocks(); break;
+    case 'color': openColors(); break;
+    case 'check': restoreSel(); makeChecklist(); checkEmpty(); queueSave(); break;
     case 'callout': openCallouts(); break;
   }
 }
+const TC = [['teal', '#0fb5a6'], ['blue', '#1f7ae0'], ['rose', '#e03e6b'], ['purple', '#8b5cf6'], ['orange', '#e8780c'], ['gray', '#8b95a5']];
 function openBlocks() {
-  const opts = [['h1', 'Título', 'Para el tema principal', 'font-family:var(--serif);font-size:22px;font-weight:700'], ['h2', 'Subtítulo', 'Para cada parte de la prédica', 'font-family:var(--serif);font-size:18px;font-weight:600'], ['h3', 'Punto', 'Ideas o puntos numerados', 'font-size:13px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--rose)'], ['p', 'Texto normal', 'Párrafo común', ''], ['blockquote', 'Frase destacada', 'En cursiva, con línea dorada', 'font-family:var(--serif);font-style:italic']];
-  openSheet(`<h3>Estilo del texto</h3><p class="sh-sub">Se aplica al párrafo donde está el cursor</p><div class="opt-list">${opts.map(([t, l, ex, st]) => `<button class="opt" data-t="${t}"><span><span style="${st}">${l}</span><span class="ex">${ex}</span></span></button>`).join('')}</div>`, s => {
-    $$('.opt', s).forEach(b => { b.onmousedown = e => e.preventDefault(); b.onclick = () => { closeSheet(); restoreSel(); document.execCommand('formatBlock', false, `<${b.dataset.t}>`); queueSave(); }; });
+  const st = [['h1', 'Título', 'font-size:20px;font-weight:800;letter-spacing:-.02em'], ['h2', 'Subtítulo', 'font-size:17px;font-weight:700'], ['h3', '● PUNTO', 'font-size:12.5px;font-weight:800;letter-spacing:.08em;color:var(--rose)'], ['p', 'Normal', ''], ['big', 'Texto grande', 'font-size:18px;font-weight:600'], ['sm', 'Nota al margen', 'font-size:13px;color:var(--muted)'], ['blockquote', 'Frase destacada', 'font-weight:700']];
+  const ic = {
+    left: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 10h10M4 14h16M4 18h10"/></svg>',
+    center: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M7 10h10M4 14h16M7 18h10"/></svg>',
+    indent: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 6h9M11 12h9M11 18h9M4 9l3 3-3 3"/></svg>',
+    outdent: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 6h9M11 12h9M11 18h9M7 9l-3 3 3 3"/></svg>',
+    clear: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h12M12 4l-4 16M15 15l6 6M21 15l-6 6"/></svg>'
+  };
+  openSheet(`<h3>Formato</h3><p class="sh-sub">Se aplica a donde está el cursor o al texto seleccionado</p>
+    <div class="fmt-sec">Estilo del párrafo</div>
+    <div class="fmt-row">${st.map(([t, l, css]) => `<button class="fbtn" data-blk="${t}"><span style="${css}">${l}</span></button>`).join('')}</div>
+    <div class="fmt-sec">Letra</div>
+    <div class="fmt-row">
+      <button class="fbtn" data-ex="bold" style="font-weight:900;font-family:Georgia,serif;font-size:18px">B</button>
+      <button class="fbtn" data-ex="italic" style="font-style:italic;font-family:Georgia,serif;font-size:18px">I</button>
+      <button class="fbtn" data-ex="underline" style="text-decoration:underline;font-family:Georgia,serif;font-size:18px">U</button>
+      <button class="fbtn" data-ex="strikeThrough" style="text-decoration:line-through;font-family:Georgia,serif;font-size:18px">S</button>
+      <button class="fbtn" data-ex="justifyLeft">${ic.left}</button>
+      <button class="fbtn" data-ex="justifyCenter">${ic.center}</button>
+    </div>
+    <div class="fmt-sec">Color de letra</div>
+    <div class="fmt-row">${TC.map(([k, c]) => `<button class="tsw" data-tc="${k}" style="background:${c}">A</button>`).join('')}<button class="tsw" data-tc="none" style="background:var(--bg);color:var(--muted)">✕</button></div>
+    <div class="fmt-sec">Listas</div>
+    <div class="fmt-row">
+      <button class="fbtn" data-ex="insertUnorderedList">• Viñetas</button>
+      <button class="fbtn" data-ex="insertOrderedList">① Números</button>
+      <button class="fbtn" data-x="check">☑ Tareas</button>
+      <button class="fbtn" data-x="indent">${ic.indent}</button>
+      <button class="fbtn" data-x="outdent">${ic.outdent}</button>
+    </div>
+    <div class="fmt-sec">Limpiar</div>
+    <div class="fmt-row"><button class="fbtn" data-x="clear">${ic.clear} Quitar formato</button></div>`, s => {
+    const done = fn => { closeSheet(); restoreSel(); fn(); checkEmpty(); queueSave(); };
+    $$('button', s).forEach(b => b.onmousedown = e => e.preventDefault());
+    $$('[data-blk]', s).forEach(b => b.onclick = () => done(() => setBlockStyle(b.dataset.blk)));
+    $$('[data-ex]', s).forEach(b => b.onclick = () => done(() => document.execCommand(b.dataset.ex)));
+    $$('[data-tc]', s).forEach(b => b.onclick = () => { closeSheet(); applyTextColor(b.dataset.tc); });
+    $$('[data-x]', s).forEach(b => b.onclick = () => done(() => {
+      const x = b.dataset.x;
+      if (x === 'check') makeChecklist();
+      if (x === 'indent' || x === 'outdent') { if (!inList()) { toast('La sangría funciona dentro de listas'); return; } document.execCommand(x); }
+      if (x === 'clear') clearFormat();
+    }));
   });
+}
+
+// Corrige bloques metidos dentro de párrafos (pasa a veces al crear listas)
+const BLOCK_RE = /^(OL|UL|P|DIV|H1|H2|H3|BLOCKQUOTE|FIGURE|HR)$/;
+function fixNesting() {
+  const bad = $$('p', editor).filter(p => [...p.children].some(c => BLOCK_RE.test(c.tagName)));
+  if (!bad.length) return;
+  const sel = getSelection(); let mk = null;
+  if (sel.rangeCount && editor.contains(sel.anchorNode)) { mk = document.createElement('span'); mk.id = 'cmk'; const r = sel.getRangeAt(0).cloneRange(); r.collapse(true); r.insertNode(mk); }
+  bad.reverse().forEach(p => {
+    if (!p.isConnected) return;
+    const out = []; let cur = null;
+    [...p.childNodes].forEach(n => {
+      if (n.nodeType === 1 && BLOCK_RE.test(n.tagName)) { cur = null; out.push(n); }
+      else { if (!cur) { cur = document.createElement('p'); if (p.className) cur.className = p.className; out.push(cur); } cur.appendChild(n); }
+    });
+    p.replaceWith(...out.filter(x => x.tagName !== 'P' || x.textContent.trim() || x.querySelector('#cmk,img,.vref')));
+  });
+  const m = $('#cmk', editor);
+  if (m) { const r = document.createRange(); r.setStartBefore(m); r.collapse(true); m.remove(); sel.removeAllRanges(); sel.addRange(r); lastRange = r.cloneRange(); }
+}
+function inList() { const s = getSelection(); return !!(s.rangeCount && (s.anchorNode.nodeType === 3 ? s.anchorNode.parentElement : s.anchorNode).closest('#editor li')); }
+function setBlockStyle(t) {
+  if (t === 'big' || t === 'sm') {
+    document.execCommand('formatBlock', false, '<p>');
+    fixNesting();
+    const sel = getSelection(); const an = sel.rangeCount && sel.anchorNode; const b = an && (an.nodeType === 3 ? an.parentElement : an).closest('#editor p');
+    if (b) { const on = b.classList.contains(t); b.classList.remove('big', 'sm'); if (!on) b.classList.add(t); }
+    return;
+  }
+  document.execCommand('formatBlock', false, `<${t}>`);
+  const sel = getSelection(); const b = sel.rangeCount && blockOf(sel.anchorNode);
+  if (b && b.classList) b.classList.remove('big', 'sm');
+}
+function makeChecklist() {
+  let ul = (() => { const s = getSelection(); const n = s.anchorNode; return n && (n.nodeType === 3 ? n.parentElement : n).closest('#editor ul'); })();
+  if (!ul) { document.execCommand('insertUnorderedList'); const s = getSelection(); const n = s.anchorNode; ul = n && (n.nodeType === 3 ? n.parentElement : n).closest('#editor ul'); }
+  if (ul) ul.classList.toggle('check', !ul.classList.contains('check') || true);
+}
+function applyTextColor(k) {
+  restoreSel();
+  const s = getSelection(); if (!s.rangeCount) return;
+  const r = s.getRangeAt(0);
+  if (r.collapsed) { toast('Primero selecciona el texto'); return; }
+  if (k === 'none') { $$('span[class^="tc-"]', editor).forEach(sp => { if (r.intersectsNode(sp)) sp.replaceWith(...sp.childNodes); }); document.execCommand('removeFormat'); editor.normalize(); queueSave(); return; }
+  if (blockOf(r.startContainer) !== blockOf(r.endContainer)) { document.execCommand('foreColor', false, TC.find(x => x[0] === k)[1]); queueSave(); return; }
+  const sp = document.createElement('span'); sp.className = 'tc-' + k;
+  sp.appendChild(r.extractContents());
+  $$('span[class^="tc-"]', sp).forEach(x => x.replaceWith(...x.childNodes));
+  r.insertNode(sp);
+  const nr = document.createRange(); nr.setStartAfter(sp); nr.collapse(true); s.removeAllRanges(); s.addRange(nr); lastRange = nr.cloneRange();
+  queueSave();
+}
+function openColors() {
+  if (!lastRange || lastRange.collapsed) { toast('Primero selecciona el texto que quieres colorear'); return; }
+  openSheet(`<h3>Color de letra</h3><p class="sh-sub">Para el texto seleccionado</p><div class="palette">${TC.map(([k, c]) => `<button class="tsw" data-tc="${k}" style="background:${c};width:48px;height:48px">A</button>`).join('')}<button class="tsw" data-tc="none" style="background:var(--bg);color:var(--muted);width:48px;height:48px">✕</button></div>`, s => {
+    $$('[data-tc]', s).forEach(b => { b.onmousedown = e => e.preventDefault(); b.onclick = () => { closeSheet(); applyTextColor(b.dataset.tc); }; });
+  });
+}
+function clearFormat() {
+  const s = getSelection(); if (!s.rangeCount) return;
+  const r = s.getRangeAt(0);
+  if (r.collapsed) { const b = blockOf(r.startContainer); if (b && b.nodeType === 1) { b.classList?.remove('big', 'sm'); document.execCommand('formatBlock', false, '<p>'); } return; }
+  $$('mark,span[class^="tc-"]', editor).forEach(m => { if (r.intersectsNode(m)) m.replaceWith(...m.childNodes); });
+  document.execCommand('removeFormat'); editor.normalize();
 }
 const HL_COLORS = [['teal', 'var(--hl-teal)'], ['yellow', 'var(--hl-yellow)'], ['rose', 'var(--hl-rose)'], ['blue', 'var(--hl-blue)'], ['lila', 'var(--hl-lila)']];
 function openHighlight() {
@@ -1120,7 +1271,7 @@ function applyMark(color) {
   queueSave();
 }
 function openCallouts() {
-  const opts = [['idea', '💡 Idea clave', 'Lo más importante del mensaje'], ['app', '✍️ Aplicación', 'Qué voy a hacer con esto'], ['ora', '🙏 Oración', 'Una oración o petición'], ['frase', '❝ Frase para recordar', 'Una frase del predicador']];
+  const opts = [['idea', '💡 Idea clave', 'Lo más importante del mensaje'], ['app', '✍️ Aplicación', 'Qué voy a hacer con esto'], ['ora', '🙏 Oración', 'Una oración o petición'], ['frase', '❝ Frase para recordar', 'Una frase del predicador'], ['prom', '⭐ Promesa de Dios', 'Una promesa para creer'], ['preg', '❓ Pregunta para reflexionar', 'Algo para pensar o conversar'], ['ctx', '📌 Contexto', 'Historia, lugar o trasfondo del pasaje'], ['testi', '🗣️ Testimonio', 'Una historia que contó el predicador']];
   openSheet(`<h3>Bloques</h3><p class="sh-sub">Cajitas de color para organizar las ideas</p><div class="opt-list">${opts.map(([k, l, ex]) => `<button class="opt" data-k="${k}"><span>${l}<span class="ex">${ex}</span></span></button>`).join('')}</div>`, s => {
     $$('.opt', s).forEach(b => {
       b.onmousedown = e => e.preventDefault();
@@ -1339,6 +1490,54 @@ function placeToolbar() {
   tb.style.paddingBottom = off > 1 ? '8px' : '';
 }
 if (window.visualViewport) { visualViewport.addEventListener('resize', placeToolbar); visualViewport.addEventListener('scroll', placeToolbar); }
+
+
+/* ---------------- Importar desde Notas ---------------- */
+function splitNotes(text) {
+  return text.replace(/\r/g, '').replace(/￼/g, '').split(/_{3,}|—{3,}|-{5,}/).map(t => t.trim()).filter(t => t.length > 10);
+}
+function chunkToNote(chunk) {
+  const h = parseHeader(chunk.split('\n'));
+  const tmp = document.createElement('div');
+  tmp.innerHTML = h.body.map(l => l.trim() ? `<p>${esc(l)}</p>` : '').join('');
+  detectAll(tmp);
+  const refs = [...new Set($$('.vref', tmp).map(e => e.dataset.ref))];
+  return {
+    title: h.title || chunk.split('\n')[0].slice(0, 80), preacher: h.preacher, date: h.date, series: '',
+    html: tmp.innerHTML, text: h.body.join('\n').trim().slice(0, 20000), refs, coverId: '', fav: false
+  };
+}
+function openImport() {
+  openSheet(`<h3>Importar desde Notas</h3>
+    <p class="sh-sub">1. En Notas del iPhone: mantén presionado → <b>Seleccionar todo</b> → <b>Copiar</b>.<br>2. Pégalo aquí. Cada línea <b>_____</b> separa una prédica.</p>
+    <textarea id="impTxt" class="field" style="min-height:160px;font-family:var(--sans);font-size:15px" placeholder="Pega aquí toda tu nota…"></textarea>
+    <div id="impList"></div>
+    <button class="btn" id="impGo" disabled style="opacity:.5">Importar</button>`, s => {
+    const ta = $('#impTxt', s), list = $('#impList', s), go = $('#impGo', s);
+    let items = [];
+    const render = () => {
+      items = splitNotes(ta.value).map(chunkToNote);
+      if (!items.length) { list.innerHTML = ''; go.disabled = true; go.style.opacity = .5; go.textContent = 'Importar'; return; }
+      list.innerHTML = `<p class="sh-sub" style="margin:4px 0 8px">Encontré <b>${items.length}</b> prédica${items.length > 1 ? 's' : ''}. Desmarca las que no quieras:</p>` +
+        items.map((n, i) => `<label class="noteslink" style="display:flex;gap:12px;align-items:center;cursor:pointer"><input type="checkbox" data-i="${i}" checked style="width:20px;height:20px;accent-color:var(--accent);flex:none"><span style="flex:1;min-width:0">${esc(n.title)}<span>${esc([n.preacher, n.date ? fmtDate(n.date) : 'sin fecha'].filter(Boolean).join(' · '))} · ${n.refs.length} cita${n.refs.length !== 1 ? 's' : ''}</span></span></label>`).join('');
+      const upd = () => { const c = $$('input:checked', list).length; go.disabled = !c; go.style.opacity = c ? 1 : .5; go.textContent = `Importar ${c} prédica${c !== 1 ? 's' : ''}`; };
+      $$('input', list).forEach(x => x.onchange = upd); upd();
+    };
+    ta.addEventListener('input', () => { clearTimeout(ta._t); ta._t = setTimeout(render, 300); });
+    go.onclick = async () => {
+      const pick = $$('input:checked', list).map(x => items[+x.dataset.i]);
+      go.disabled = true; go.textContent = 'Importando…';
+      let ok = 0;
+      for (const n of pick) {
+        const now = Date.now();
+        const note = { id: store.newId(), ...n, date: n.date || today(), createdAt: now, updatedAt: now };
+        try { await Promise.race([store.saveNote(note), new Promise(r => setTimeout(r, 2500))]); ok++; if (!NOTES.some(x => x.id === note.id)) NOTES.push(note); } catch (e) { console.error(e); }
+      }
+      closeSheet(); renderLib();
+      toast(`${ok} prédica${ok !== 1 ? 's' : ''} importada${ok !== 1 ? 's' : ''} ✓`, 3000);
+    };
+  });
+}
 
 /* ---------------- Datos de ejemplo (modo prueba) ---------------- */
 function seedDemo() {
