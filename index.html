@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mis Prédicas</title>
-<meta name="theme-color" content="#f7f3ee">
+<meta name="theme-color" content="#f3f6fa">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -14,7 +14,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#f7f3ee; --card:#fffdf9; --ink:#1f1b16; --ink2:#463e35; --muted:#8a7f72; --line:#ebe3d8;
@@ -223,6 +223,99 @@ figure.ph.missing::after{content:'Foto no disponible sin conexión';display:bloc
   .vcard,.call{break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .vref{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
+
+/* =========== Estilo 2026: cristal, claro y minimalista =========== */
+:root{
+  --bg:#eef2f7; --ink:#0b1220; --ink2:#334155; --muted:#7b8494; --line:rgba(15,23,42,.08);
+  --card:rgba(255,255,255,.58); --glass-b:rgba(255,255,255,.75);
+  --accent:#0fb5a6; --accent-ink:#0a8f84; --accent-soft:rgba(15,181,166,.12);
+  --accent-grad:linear-gradient(135deg,#14c8b6 0%,#2aa7ff 100%);
+  --rose:#ec4f7a; --rose-soft:rgba(236,79,122,.10); --gold:#d99a1e; --gold-soft:rgba(245,176,40,.13);
+  --shadow:0 1px 1px rgba(15,23,42,.03),0 10px 30px rgba(30,50,90,.08);
+  --serif:-apple-system,'SF Pro Display',BlinkMacSystemFont,'Inter','Segoe UI',Roboto,sans-serif;
+  --sans:-apple-system,'SF Pro Text',BlinkMacSystemFont,'Inter','Segoe UI',Roboto,sans-serif;
+  --hl-teal:rgba(20,200,182,.32); --hl-yellow:rgba(255,214,10,.42); --hl-rose:rgba(255,99,146,.28); --hl-blue:rgba(42,167,255,.28); --hl-lila:rgba(175,120,255,.28);
+}
+html{background:#f3f6fa}
+body{background:transparent!important}
+body::before{content:'';position:fixed;inset:-20%;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(38% 32% at 12% 8%, rgba(20,200,182,.28), transparent 70%),
+    radial-gradient(34% 30% at 92% 14%, rgba(42,167,255,.22), transparent 70%),
+    radial-gradient(40% 34% at 80% 88%, rgba(175,120,255,.18), transparent 70%),
+    radial-gradient(36% 30% at 8% 82%, rgba(255,170,130,.18), transparent 70%),
+    #f3f6fa;}
+.glass,.card,.panel,.tabs,.search input,.icon-btn,.mfield,.vitem,.chip,.topbar,#toolbar .tbar,#sheet,.noteslink,.opt{
+  -webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%)}
+.logo{background:#16181d;border-radius:24px;box-shadow:0 14px 34px rgba(15,23,42,.22)}
+.h-big,.lib-title{font-weight:800;letter-spacing:-.03em}
+.lib-title{font-size:36px}
+.hello{font-weight:500}
+.panel{background:var(--card);border:1px solid var(--glass-b);border-radius:28px}
+.field{background:rgba(255,255,255,.7);border:1px solid var(--line);border-radius:14px}
+.btn{background:var(--accent-grad);border-radius:16px;box-shadow:0 8px 22px rgba(20,170,200,.28)}
+.btn2{background:var(--accent-soft);border-radius:16px}
+.icon-btn{background:var(--card);border:1px solid var(--glass-b);border-radius:16px;box-shadow:var(--shadow)}
+.search input{background:var(--card);border:1px solid var(--glass-b);border-radius:18px;box-shadow:var(--shadow)}
+.tabs{background:rgba(118,128,150,.12);border:0;border-radius:14px;padding:3px}
+.tabs button{border-radius:11px;color:var(--ink2)}
+.tabs button.on{background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(15,23,42,.10)}
+.chip{background:var(--card);border:1px solid var(--glass-b);color:var(--ink2)}
+.chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.group-h h2{font-weight:800;letter-spacing:-.02em;font-size:24px}
+.month-h{letter-spacing:.12em}
+.card{background:var(--card);border:1px solid var(--glass-b);border-radius:24px;box-shadow:var(--shadow)}
+.cdate{background:rgba(255,255,255,.75);border:1px solid var(--glass-b);color:var(--ink);border-radius:16px}
+.cdate b{font-family:var(--sans);font-weight:800;font-size:22px;background:var(--accent-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cdate span{color:var(--muted)}
+.cbody h3{font-family:var(--sans);font-weight:700;font-size:17px;letter-spacing:-.01em}
+.tag{background:var(--accent-soft);color:var(--accent-ink);border-radius:8px}
+.cthumb{border-radius:16px}
+.vitem{background:var(--card);border:1px solid var(--glass-b);border-radius:18px}
+.vlist-book{font-weight:800;letter-spacing:-.02em}
+.empty .art{background:var(--card);border:1px solid var(--glass-b);box-shadow:var(--shadow)}
+.empty h3{font-weight:800;letter-spacing:-.02em}
+.fab{background:var(--accent-grad);color:#fff;border-radius:22px;box-shadow:0 14px 30px rgba(20,160,210,.35)}
+.mode-pill{background:var(--gold-soft)}
+.topbar{background:rgba(243,246,250,.6);border-bottom:1px solid transparent}
+.topbar.scrolled{border-bottom-color:var(--line)}
+.tb-btn.solid{background:var(--card);border:1px solid var(--glass-b);border-radius:14px;box-shadow:var(--shadow)}
+.n-title{font-family:var(--sans);font-weight:800;letter-spacing:-.03em}
+.mfield{background:var(--card);border:1px solid var(--glass-b);border-radius:14px}
+#editor h1{font-family:var(--sans);font-weight:800;letter-spacing:-.025em}
+#editor h2{font-family:var(--sans);font-weight:700;letter-spacing:-.015em}
+#editor h3{border-left:0;padding-left:0;color:var(--rose);letter-spacing:.09em;font-size:13px}
+#editor h3::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--rose);margin-right:8px;vertical-align:1px}
+#editor blockquote{font-family:var(--sans);font-style:normal;font-weight:600;font-size:19px;letter-spacing:-.01em;border-left:3px solid transparent;border-image:var(--accent-grad) 1;color:var(--ink)}
+.vref{background:var(--accent-soft);border-bottom:2px solid var(--accent);border-radius:8px 8px 3px 3px}
+.vcard{background:rgba(255,255,255,.62);border:1px solid var(--glass-b);border-radius:22px;box-shadow:var(--shadow);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);padding:16px 18px 16px 20px;overflow:hidden}
+.vcard::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--accent-grad)}
+.vc-t{font-family:var(--sans);font-size:17px;line-height:1.65}
+.vc-ver{border:0;background:var(--accent-soft);padding:3px 8px}
+.call{background:rgba(255,255,255,.6);border:1px solid var(--glass-b);border-radius:20px;box-shadow:var(--shadow);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px)}
+.call[data-k="app"],.call[data-k="ora"]{background:rgba(255,255,255,.6)}
+.call[data-k="frase"]{background:none;box-shadow:none;border:1.5px dashed rgba(15,23,42,.15)}
+figure.ph img{border-radius:22px;box-shadow:var(--shadow)}
+#toolbar{left:10px;right:10px;bottom:calc(10px + var(--safe-b));padding:0;background:none;border:0;backdrop-filter:none;-webkit-backdrop-filter:none}
+#toolbar .tbar{background:rgba(255,255,255,.62);border:1px solid var(--glass-b);border-radius:24px;padding:6px;box-shadow:0 12px 34px rgba(30,50,90,.16)}
+.tbar button{border-radius:16px}
+.tbar .prime{background:var(--accent-grad);color:#fff}
+.tbar .sep{background:rgba(15,23,42,.1)}
+#sheetBk{background:rgba(15,23,42,.18)}
+#sheet{background:rgba(255,255,255,.78);border:1px solid var(--glass-b);border-bottom:0;border-radius:30px 30px 0 0}
+#sheet h3{font-family:var(--sans);font-weight:800;letter-spacing:-.02em}
+.vtext{font-family:var(--sans);font-size:17px;background:rgba(255,255,255,.65);border:1px solid var(--glass-b);border-radius:18px}
+.opt,.noteslink{background:rgba(255,255,255,.6);border:1px solid var(--glass-b);border-radius:16px}
+.sw{border-radius:50%;border:3px solid #fff;box-shadow:var(--shadow)}
+#toast{background:rgba(15,23,42,.85);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-radius:16px}
+[data-theme="dark"]{--bg:#0e1116;--card:rgba(30,34,42,.6);--glass-b:rgba(255,255,255,.08);--ink:#f1f4f8;--ink2:#cbd2dc;--muted:#8b95a5;--line:rgba(255,255,255,.08)}
+[data-theme="dark"] html,html[data-theme="dark"]{background:#0e1116}
+[data-theme="dark"] body::before{background:radial-gradient(40% 30% at 10% 10%,rgba(20,200,182,.18),transparent 70%),radial-gradient(40% 30% at 90% 90%,rgba(42,167,255,.14),transparent 70%),#0e1116}
+[data-theme="dark"] .tabs button.on,[data-theme="dark"] .cdate,[data-theme="dark"] .vcard,[data-theme="dark"] .call,[data-theme="dark"] .vtext,[data-theme="dark"] .opt,[data-theme="dark"] .noteslink,[data-theme="dark"] #toolbar .tbar,[data-theme="dark"] .field{background:rgba(40,44,54,.7)}
+[data-theme="dark"] #sheet{background:rgba(24,27,33,.85)}
+[data-theme="dark"] .topbar{background:rgba(14,17,22,.6)}
+.search svg{z-index:2;color:var(--ink2)}
+@media print{body::before{display:none}}
 </style>
 </head>
 <body>
@@ -373,10 +466,10 @@ function show(name) {
 
 /* ---------------- Tema ---------------- */
 function applyTheme() {
-  const pref = LS.get('pred_theme', 'auto');
+  const pref = LS.get('pred_theme', 'light');
   const dark = pref === 'dark' || (pref === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches);
   document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-  $('meta[name=theme-color]').content = dark ? '#13110f' : '#f7f3ee';
+  $('meta[name=theme-color]').content = dark ? '#0e1116' : '#f3f6fa';
 }
 window.matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', applyTheme);
 
@@ -444,8 +537,8 @@ function parseRef(str) {
   return { book: book.num, name: book.name, ch, rest, segs, display, firstV: segs[0].v1 || 0 };
 }
 
-const VERSIONS = [['RV1960', 'Reina-Valera 1960'], ['NVI', 'Nueva Versión Internacional'], ['NTV', 'Nueva Traducción Viviente'], ['LBLA', 'La Biblia de las Américas'], ['PDT', 'Palabra de Dios para Todos'], ['RV2004', 'Reina Valera Gómez']];
-const prefVer = () => LS.get('pred_ver', 'RV1960');
+const VERSIONS = [['NTV', 'Nueva Traducción Viviente'], ['RV1960', 'Reina-Valera 1960']];
+const prefVer = () => { const v = LS.get('pred_ver', 'NTV'); return VERSIONS.some(x => x[0] === v) ? v : 'NTV'; };
 const memCh = {};
 function cleanVerse(t) {
   return String(t || '').replace(/<S>.*?<\/S>/gi, '').replace(/<sup[^>]*>.*?<\/sup>/gi, '').replace(/<br\s*\/?>/gi, ' ')
@@ -697,7 +790,7 @@ async function loadImg(id) {
 
 /* ---------------- Ajustes ---------------- */
 function openSettings() {
-  const theme = LS.get('pred_theme', 'auto');
+  const theme = LS.get('pred_theme', 'light');
   openSheet(`<h3>Ajustes</h3><p class="sh-sub">${esc(store?.label || '')}</p>
     <div class="setrow"><span>Versión de la Biblia</span><select id="sVer">${VERSIONS.map(([k, n]) => `<option value="${k}" ${k === prefVer() ? 'selected' : ''}>${k} · ${n}</option>`).join('')}</select></div>
     <div class="setrow"><span>Apariencia</span><select id="sTheme"><option value="auto" ${theme === 'auto' ? 'selected' : ''}>Automática</option><option value="light" ${theme === 'light' ? 'selected' : ''}>Clara</option><option value="dark" ${theme === 'dark' ? 'selected' : ''}>Oscura</option></select></div>
@@ -867,17 +960,54 @@ editor.addEventListener('keydown', e => {
     if (n && n.nodeType === 3) { tryAutoRef(true); }
   }
 });
+// Si pegas una nota completa (de Notas del iPhone) en una prédica vacía, toma título, predicador y fecha
+const MES_RE = /(\d{1,2})\s*(?:de\s+)?(ene|feb|mar|abr|may|jun|jul|ago|sep|oct|nov|dic)[a-záéíóú]*\.?\s*(?:de\s+|del\s+)?(\d{4})/i;
+function parseHeader(lines) {
+  const out = { title: '', preacher: '', date: '', body: lines };
+  const idx = []; lines.forEach((l, i) => { if (l.trim()) idx.push(i); });
+  if (idx.length < 2) return out;
+  let k = 0;
+  const first = lines[idx[0]].trim();
+  if (first.length > 120 || new RegExp(REF_SRC).test(first)) return out;
+  out.title = first; k = 1;
+  for (let n = 0; n < 3 && k < idx.length; n++) {
+    const l = lines[idx[k]].trim();
+    const dm = l.match(MES_RE);
+    if (dm && !out.date && l.length <= 40) {
+      const m = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'].indexOf(dm[2].toLowerCase().slice(0, 3)) + 1;
+      out.date = `${dm[3]}-${String(m).padStart(2, '0')}-${String(+dm[1]).padStart(2, '0')}`; k++; continue;
+    }
+    if (!out.preacher && l.length <= 40 && !/\d/.test(l) && !/[.:;!?]$/.test(l) && l.split(/\s+/).length <= 5) { out.preacher = l; k++; continue; }
+    break;
+  }
+  out.body = lines.slice(k < idx.length ? idx[k] : lines.length);
+  return out;
+}
 editor.addEventListener('paste', async e => {
   const cd = e.clipboardData; if (!cd) return;
-  const file = [...(cd.files || [])].find(f => f.type.startsWith('image/'));
   e.preventDefault();
-  if (file) { insertPhoto(file); return; }
-  const text = cd.getData('text/plain'); if (!text) return;
-  const lines = text.replace(/\r/g, '').split('\n');
-  if (lines.length === 1) document.execCommand('insertText', false, text);
-  else document.execCommand('insertHTML', false, lines.map(l => l.trim() ? `<p>${esc(l)}</p>` : '').join(''));
-  const c = detectAll(editor);
-  if (c) toast(`${c} cita${c > 1 ? 's' : ''} bíblica${c > 1 ? 's' : ''} detectada${c > 1 ? 's' : ''}`);
+  const files = [...(cd.files || [])].filter(f => f.type.startsWith('image/'));
+  let text = cd.getData('text/plain') || '';
+  text = text.replace(/\r/g, '').replace(/￼/g, '').trim();
+  if (text) {
+    let lines = text.split('\n');
+    const fresh = !$('#nTitle').value.trim() && !editor.textContent.trim();
+    if (fresh && lines.length > 2) {
+      const h = parseHeader(lines);
+      if (h.title) {
+        $('#nTitle').value = h.title; autosizeTitle();
+        if (h.preacher) $('#nPreacher').value = h.preacher;
+        if (h.date) $('#nDate').value = h.date;
+        lines = h.body;
+        toast('Nota importada: revisa título, predicador y fecha', 3500);
+      }
+    }
+    if (lines.length === 1) document.execCommand('insertText', false, lines[0]);
+    else document.execCommand('insertHTML', false, lines.map(l => l.trim() ? `<p>${esc(l)}</p>` : '').join(''));
+    const c = detectAll(editor);
+    if (c) setTimeout(() => toast(`${c} cita${c > 1 ? 's' : ''} bíblica${c > 1 ? 's' : ''} detectada${c > 1 ? 's' : ''}`), 1200);
+  }
+  for (const f of files) await insertPhoto(f);
   checkEmpty(); queueSave();
 });
 editor.addEventListener('click', e => {
@@ -1049,11 +1179,27 @@ function openInsertVerse() {
     if (pre) load(); else setTimeout(() => inp.focus(), 250);
   });
 }
+function refEditHTML(display) {
+  return `<p class="sh-sub" style="margin:0 0 6px">Toca la cita para corregirla</p><input id="refEd" class="field" value="${esc(display)}" autocomplete="off" autocapitalize="words" style="font-weight:700;color:var(--accent-ink);font-size:18px"><div id="refErr" class="err" style="min-height:0"></div>`;
+}
+// Conecta el campo de corrección: llama onValid(nuevaCita) cuando la cita escrita es válida
+function wireRefEdit(s, onValid) {
+  const inp = $('#refEd', s), err = $('#refErr', s); let t = null;
+  inp.addEventListener('input', () => {
+    clearTimeout(t);
+    t = setTimeout(() => {
+      const np = parseRef(inp.value);
+      if (!np) { err.textContent = inp.value.trim() ? 'No reconozco esa cita (ej: Juan 11:23-25)' : ''; return; }
+      err.textContent = ''; onValid(np);
+    }, 500);
+  });
+  inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); inp.blur(); } });
+}
 function openVerseSheet(ref, opts = {}) {
-  const p = parseRef(ref); if (!p) return;
+  let p = parseRef(ref); if (!p) return;
   let ver = prefVer(), list = null;
   const canInsert = mode === 'edit' && opts.chip && document.body.dataset.view === 'note';
-  openSheet(`<h3>${esc(p.display)}</h3>${verChips(ver)}<div id="vsT" class="vtext loading">Cargando…</div>
+  openSheet(`${canInsert ? refEditHTML(p.display) : `<h3>${esc(p.display)}</h3>`}${verChips(ver)}<div id="vsT" class="vtext loading">Cargando…</div>
     <div class="opt-list">
       ${canInsert ? `<button class="opt" id="vsIns"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span>Poner el texto en la nota<span class="ex">Como tarjeta debajo de este párrafo</span></span></button>` : ''}
       <button class="opt" id="vsCopy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/></svg><span>Copiar versículo</span></button>
@@ -1064,7 +1210,7 @@ function openVerseSheet(ref, opts = {}) {
     const load = async () => {
       box.className = 'vtext loading'; box.textContent = 'Cargando…';
       try { list = await getPassage(p, ver); if (!list.length) throw 0; box.className = 'vtext'; box.innerHTML = passageInner(list); }
-      catch (e) { list = null; box.textContent = 'No pude traer el texto. Revisa tu conexión.'; }
+      catch (e) { list = null; box.textContent = 'No pude traer el texto. Revisa tu conexión o la cita.'; }
     };
     $$('#verChips .chip', s).forEach(c => c.onclick = () => { ver = c.dataset.v; $$('#verChips .chip', s).forEach(x => x.classList.toggle('on', x === c)); load(); });
     $('#vsCopy', s).onclick = async () => {
@@ -1073,6 +1219,11 @@ function openVerseSheet(ref, opts = {}) {
       try { await navigator.clipboard.writeText(txt); toast('Copiado'); } catch (e) { toast('No se pudo copiar'); }
     };
     if (canInsert) {
+      wireRefEdit(s, np => {
+        p = np;
+        opts.chip.dataset.ref = np.display; opts.chip.textContent = np.display;
+        queueSave(); load();
+      });
       $('#vsIns', s).onclick = () => {
         if (!list) { toast('Espera a que cargue el texto'); return; }
         closeSheet();
@@ -1087,14 +1238,20 @@ function openVerseSheet(ref, opts = {}) {
   });
 }
 function openCardSheet(card) {
-  const p = parseRef(card.dataset.ref); if (!p) return;
-  openSheet(`<h3>${esc(p.display)}</h3><p class="sh-sub">Cambiar la versión de esta tarjeta</p>${verChips(card.dataset.ver)}
+  let p = parseRef(card.dataset.ref); if (!p) return;
+  let ver = VERSIONS.some(v => v[0] === card.dataset.ver) ? card.dataset.ver : prefVer();
+  openSheet(`${refEditHTML(p.display)}<p class="sh-sub" style="margin:4px 0 6px">Versión de esta tarjeta</p>${verChips(ver)}
     <div class="opt-list" style="margin-top:8px"><button class="opt danger" id="cdDel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg><span>Quitar tarjeta de la nota</span></button></div>`, s => {
-    $$('#verChips .chip', s).forEach(c => c.onclick = async () => {
-      const v = c.dataset.v;
-      $$('#verChips .chip', s).forEach(x => x.classList.toggle('on', x === c));
-      try { const list = await getPassage(p, v); const tmp = document.createElement('div'); tmp.innerHTML = cardHTML(p, v, list); card.replaceWith(tmp.firstElementChild); queueSave(); closeSheet(); toast('Cambiado a ' + v); }
-      catch (e) { toast('No pude traer esa versión'); }
+    const rebuild = async (msg) => {
+      try {
+        const list = await getPassage(p, ver); if (!list.length) throw 0;
+        const tmp = document.createElement('div'); tmp.innerHTML = cardHTML(p, ver, list);
+        const nc = tmp.firstElementChild; card.replaceWith(nc); card = nc; queueSave(); if (msg) toast(msg);
+      } catch (e) { toast('No pude traer ese texto'); }
+    };
+    wireRefEdit(s, np => { p = np; rebuild('Cita corregida'); });
+    $$('#verChips .chip', s).forEach(c => c.onclick = () => {
+      ver = c.dataset.v; $$('#verChips .chip', s).forEach(x => x.classList.toggle('on', x === c)); rebuild('Cambiado a ' + ver);
     });
     $('#cdDel', s).onclick = () => { closeSheet(); card.remove(); checkEmpty(); queueSave(); };
   });
